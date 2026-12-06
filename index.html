@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>CHESS.AI: your last 25 games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Added for Download Card feature -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <header class="bar" id="main-header">
+    <a class="logo" href="./">CHESS<span>.</span>AI</a>
+    <nav class="tabs" aria-label="Sections" id="nav-tabs">
+      <button type="button" class="tab on" id="tab-dash" data-view="dash">Dashboard</button>
+      <button type="button" class="tab" id="tab-analyze" data-view="analyze">Analyze</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="v-dash" class="view">
+      <div class="panel accent">
+        <h1>Command center</h1>
+        <p class="sub">Enter a chess.com username to analyze your last 25 games.</p>
+        <form id="form" class="form" autocomplete="off">
+          <label class="field"><span>chess.com username</span>
+            <input id="user" type="text" required spellcheck="false" autocapitalize="none" placeholder="e.g. hikaru"></label>
+          <div class="two">
+            <label class="field"><span>Games</span>
+              <select id="type"><option value="all">All time controls</option><option value="rapid">Rapid</option><option value="blitz">Blitz</option><option value="bullet">Bullet</option><option value="daily">Daily</option></select></label>
+            <label class="field"><span>Engine depth</span>
+              <select id="depth"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough</option></select></label>
+          </div>
+          <button type="submit" class="cta">Run game analysis</button>
+        </form>
+        <p id="err" class="err" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- ANALYZE -->
+    <section id="v-analyze" class="view" hidden>
+      <div id="banner" class="panel accent row" hidden>
+        <strong>Recap ready!</strong>
+        <button type="button" id="open-story" class="btn">View recap</button>
+      </div>
+      <p id="status" class="status" role="status">Run an analysis from the dashboard to start.</p>
+      <progress id="progress" max="1" value="0" hidden></progress>
+
+      <div class="panel">
+        <div class="row">
+          <h2 id="pz-name">Puzzle</h2>
+          <span class="chip" id="pz-chip">From your games</span>
+        </div>
+        <p id="pz-turn" class="sub"></p>
+        <div id="pz-board" class="board puzzle-board"></div>
+        <p id="pz-msg" class="pz-msg" role="status"></p>
+        <div class="btns">
+          <button type="button" id="pz-reset" class="btn ghost">Reset</button>
+          <button type="button" id="pz-hint" class="btn ghost">Hint</button>
+          <button type="button" id="pz-answer" class="btn">Answer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="v-story" class="view" hidden>
+      <div class="story-ui">
+        <button id="dl-btn" class="btn ghost dl-btn" type="button">⬇ Save Image</button>
+        <button id="close-story" class="btn ghost" type="button">✕ Close</button>
+      </div>
+      
+      <div class="stage-container">
+        <div id="stage" class="stage3d"></div>
+      </div>
+      
+      <div class="nav"><div id="dots" class="dots"></div></div>
+      <div class="btns" style="margin-top:1rem;">
+        <button id="again" class="btn ghost" type="button">Analyze another player</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="board.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
